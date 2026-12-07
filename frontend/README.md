@@ -1,16 +1,53 @@
-# React + Vite
+# KrishiLedger Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 + Vite 8 (JavaScript) web client for KrishiLedger, a farm management system. It talks to the Django REST API in `../backend`.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requires Node.js >= 18.
 
-## React Compiler
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Other commands:
 
-## Expanding the ESLint configuration
+```bash
+npm run build      # production build into dist/
+npm run preview    # serve the production build locally
+npm run lint       # ESLint
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+There is no test script yet.
+
+## Configuration
+
+The API address comes from an environment variable. Create `frontend/.env` (copy `.env.example` once it exists):
+
+```
+VITE_API_URL=http://127.0.0.1:8000/api
+```
+
+Anything in a `VITE_*` variable is visible to anyone using the site. Never put secrets here.
+
+The backend must be running (see the root `SETUP.md`) for the app to load real data.
+
+## Planned folder layout (`src/`)
+
+| Folder | Purpose |
+|---|---|
+| `api/` | All calls to the backend, and nothing else calls it directly |
+| `components/` | Reusable UI pieces |
+| `pages/` | One file per screen |
+| `hooks/` | Custom React hooks (e.g. `useAuth`) |
+| `context/` | Shared state, such as the logged-in user |
+| `routes/` | Route setup and protected routes |
+| `utils/` | Small helpers |
+
+The current `App.jsx` is still the default Vite demo page and will be replaced.
+
+## Working on this project
+
+Project rules, security checklist and build phases are in the repo root: `AGENTS.md`, `SECURITY.md`, `PROJECT_STRUCTURE.md`. The frontend uses plain JavaScript (not TypeScript).
